@@ -289,23 +289,12 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     // In production, serve dist folder
-    let distPath = path.join(__dirname, "..", "dist");
+    const distPath = path.join(process.cwd(), "dist");
 
     // Standard static serving
     app.use(express.static(distPath));
     app.get("*", (req, res) => {
-      const indexPath = path.join(distPath, "index.html");
-      if (fs.existsSync(indexPath)) {
-        res.sendFile(indexPath);
-      } else {
-        // Fallback to searching relative to process.cwd()
-        const fallbackPath = path.join(process.cwd(), "dist", "index.html");
-        if (fs.existsSync(fallbackPath)) {
-          res.sendFile(fallbackPath);
-        } else {
-          res.status(404).send(`Frontend build not found. Tried: ${indexPath} and ${fallbackPath}`);
-        }
-      }
+      res.sendFile(path.join(distPath, "index.html"));
     });
   }
 

@@ -1,0 +1,5 @@
+{
+  "name": "Family Feud - 100 Mexicanos Dijeron",
+  "description": "A dual-screen Family Feud game with a controller for the host and a public display for the audience, featuring real-time updates via WebSockets and a SQLite database.",
+  "requestFramePermissions": []
+}
